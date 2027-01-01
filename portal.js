@@ -30,7 +30,7 @@ window.portalAuth={ready:Promise.resolve(),get settings(){return settings},get e
 async function init(){try{
  const u=new URL(location.href),code=u.searchParams.get('code'),state=u.searchParams.get('state');if(code||u.searchParams.has('error')){history.replaceState(null,'',ROOT+u.hash);const match=state&&state===sessionStorage.getItem(STATE),verifier=sessionStorage.getItem(VERIFIER);sessionStorage.removeItem(STATE);sessionStorage.removeItem(VERIFIER);if(!match||!code||!verifier)throw Error('Вход отменён или срок действия истёк.');const res=await request('auth/complete',{code,verifier});sessionStorage.setItem(KEY,res.token);}
  settings=await request('auth/status');
- if(!settings.discord){status.textContent='Перенос портала ещё не завершён. Действующая версия доступна по прежнему адресу.';old.hidden=false;return;}
+ if(!settings.discord){status.textContent='Ожидается подключение авторизации через Discord. Пока доступна прежняя версия сайта.';old.hidden=false;return;}
  const {user}=await request('session');
  if(user?.profileComplete){await loadPortal();return;}
  if(user){document.querySelector('#heading').textContent='Завершение регистрации';document.querySelector('#subtitle').textContent='Обязательные данные игрового персонажа';for(const f of ['firstName','lastName','staticId'])setup.elements[f].value=user[f]||'';setup.hidden=false;status.textContent='';return;}
