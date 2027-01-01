@@ -33,7 +33,7 @@ async function init(){try{
  if(!settings.discord){status.textContent='Ожидается подключение авторизации через Discord. Пока доступна прежняя версия сайта.';old.hidden=false;return;}
  const {user}=await request('session');
  if(user?.profileComplete){await loadPortal();return;}
- if(user){document.querySelector('#heading').textContent='Завершение регистрации';document.querySelector('#subtitle').textContent='Обязательные данные игрового персонажа';for(const f of ['firstName','lastName','staticId'])setup.elements[f].value=user[f]||'';setup.hidden=false;status.textContent='';return;}
+ if(user){document.querySelector('#heading').textContent='Завершение регистрации';document.querySelector('#subtitle').textContent='Обязательные данные игрового персонажа';for(const f of ['firstName','lastName','staticId'])setup.elements[f].value=user[f]||'';const discordLabel=document.createElement('label');discordLabel.textContent='Discord username (автоматически)';const discordField=document.createElement('input');discordField.readOnly=true;discordField.required=true;discordField.value='@'+user.discordUsername;discordField.setAttribute('aria-label','Discord username');discordLabel.append(discordField);setup.prepend(discordLabel);setup.hidden=false;status.textContent='';return;}
  auth.hidden=false;status.textContent='';
  }catch(e){if(status.isConnected){status.textContent=e.message||'Не удалось подключиться.';auth.hidden=false;old.hidden=false;}else location.replace(ROOT);}}
 document.querySelector('#discord-login').addEventListener('click',e=>{e.preventDefault();login().catch(()=>{status.textContent='Не удалось начать вход.'})});
